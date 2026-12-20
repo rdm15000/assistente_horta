@@ -19,7 +19,7 @@ const iaRespostas = document.getElementById("ia-respostas");
 let pontoAtual = null; // { etapa_idx, item_idx } — índices absolutos, usados pela API
 
 // Localiza o ponto pelo id ("e1-p0"). Os índices guardados em cada item são
-// absolutos (contam a etapa de variedades), mas a árvore exibida começa na
+// absolutos (contam a etapa de grupos), mas a árvore exibida começa na
 // etapa seguinte — por isso a busca é por id, e não por posição.
 function acharPonto(id) {
   for (let pos = 0; pos < window.ROADMAP.length; pos++) {

@@ -1,4 +1,4 @@
-# Gera os embeddings dos trechos dos livros de referência (Embrapa, cartilha), roda umaa vez.
+# Gera os embeddings dos trechos dos livros de referência (Embrapa, cartilha), roda uma vez.
 # Roda de novo quando os PDFs mudarem.
 import json
 import os

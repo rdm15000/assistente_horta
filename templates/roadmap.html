@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roadmap — {{ hortalica.nome }} · HortaGuIA</title>
+<title>Guia — {{ hortalica.nome }} · HortaGuIA</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <div class="container container-roadmap">
   <header class="topo">
     <a href="{{ url_for('inicio') }}" class="logo logo-pequeno">HortaGu<span class="logo-ia">IA</span></a>
-    <a href="{{ url_for('escolher_tipo', slug=slug) }}" class="link-voltar">← Trocar variedade</a>
-    <h1>ROADMAP DE CULTIVO — {{ tipo.titulo|upper }}</h1>
+    <a href="{{ url_for('escolher_tipo', slug=slug) }}" class="link-voltar">← Trocar grupo</a>
+    <h1>GUIA DE CULTIVO — {{ tipo.titulo|upper }}</h1>
     <p class="subtitle">Clique em um ponto para ver a explicação completa e pedir ajuda da IA.
       As cores indicam de onde vem cada informação.</p>
     <div class="legenda-fontes">
@@ -19,9 +19,10 @@
       <span class="legenda-item legenda-ia"><span class="bolinha"></span>Gerado pela IA</span>
     </div>
     <div class="faixa-tipo">
-      <span class="faixa-rotulo">Variedade escolhida</span>
+      <span class="faixa-rotulo">Grupo escolhido</span>
       <span class="faixa-nome">{{ tipo.titulo }}</span>
       <span class="faixa-desc">{{ tipo.conteudo }}</span>
+      {% if tipo.cultivares %}<span class="faixa-cultivares">Cultivares: {{ tipo.cultivares }}</span>{% endif %}
       {% with fontes = tipo.fontes %}{% include "_fontes.html" %}{% endwith %}
     </div>
   </header>
@@ -51,7 +52,7 @@
       </div>
     {% endfor %}
 
-    <div class="fim-roadmap">Fim do roadmap</div>
+    <div class="fim-roadmap">Fim do guia</div>
   </div>
 </div>
 

@@ -36,8 +36,8 @@ Não precisa de banco de dados, Docker nem nada além disso.
 Com git:
 
 ```
-git clone https://github.com/USUARIO/REPOSITORIO.git
-cd REPOSITORIO
+git clone https://github.com/rdm15000/assistente_horta.git
+cd assistente_horta
 ```
 
 Sem git: clique em **Code → Download ZIP** no GitHub, extraia, e abra o
@@ -111,13 +111,56 @@ Para parar o servidor, volte ao terminal e aperte **Ctrl + C**.
 ## Usando o site
 
 1. A home lista as hortaliças. Selecione uma. 
-2. Escolha a **variedade** (americana, crespa, lisa...). A escolha acompanha
+2. Escolha o **grupo** (americana, crespa, lisa...). A escolha acompanha
    você no resto da navegação e entra no contexto das respostas da IA.
 3. O **roadmap** aparece como uma trilha: etapas em caixas pretas, pontos nas
    caixas brancas dos lados.
 4. Clique num ponto para abrir o painel lateral. Em **verde** você vê a
    explicação validada pela especialista; em **roxo**, o campo para perguntar
    à IA sobre aquele ponto (com três sugestões prontas de pergunta).
+
+---
+
+## Exemplos de cultivares (opcional)
+
+> **Esta seção também não é necessária para usar o site.** Ela só interessa a
+> quem quiser mudar os exemplos de cultivares que aparecem em cada grupo.
+
+Cada grupo de alface reúne várias cultivares. Para ajudar o produtor a
+reconhecer o grupo da semente ou da muda que tem em mãos, a tela de escolha do
+grupo e o topo do roadmap mostram alguns exemplos (na alface americana,
+"Grandes Lagos, Lucy Brown, Raider e Tainá").
+
+Esses exemplos **não vêm da planilha validada**. Eles ficam no arquivo
+`cultivares.json` e servem só para exibição: não mudam o conteúdo dos pontos
+do roadmap nem as respostas da IA.
+
+O arquivo tem este formato:
+
+```json
+{
+  "alface": {
+    "fonte": "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/783588/1/cot75.pdf",
+    "grupos": {
+      "Alface Americana": ["Grandes Lagos", "Lucy Brown", "Raider", "Tainá"],
+      "Alface Crespa": ["Grand Rapids", "Vanessa", "Verônica", "Elba"]
+    }
+  }
+}
+```
+
+- `alface` é o identificador da hortaliça, o mesmo que aparece no endereço do
+  site (`/roadmap/alface`).
+- `fonte` é o link da publicação de onde vieram os exemplos. Ele entra sozinho
+  na caixa de fontes do grupo. Os exemplos atuais são da Embrapa Hortaliças
+  (Comunicado Técnico 75, *Tipos de alface cultivados no Brasil*).
+- Em `grupos`, o nome de cada grupo tem de estar escrito exatamente como no
+  título do cartão, que vem da planilha. Um grupo que não estiver na lista
+  aparece sem a linha de cultivares. Sem o arquivo, o site funciona
+  normalmente, só que sem os exemplos.
+
+O arquivo é lido a cada página aberta, então depois de editar basta recarregar
+a página no navegador.
 
 ---
 

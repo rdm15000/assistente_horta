@@ -130,7 +130,7 @@ Responda em linguagem simples e direta, citando a fonte entre parênteses quando
 
     def responder_sobre_ponto(self, hortalica, etapa, item, conteudo, pergunta,
                               tipo=None, descricao_tipo=""):
-        # ancorado primeiro no conteúdo validado do ponto, depois no ageente c
+        # ancorado primeiro no conteúdo validado do ponto, depois nos trechos das referências técnicas
         cultura = tipo or hortalica
         trechos = self._buscar(f"{cultura} - {item}: {pergunta}")
         contexto = "\n\n".join(f"[Fonte: {t['source']}]\n{t['text']}" for t in trechos)
@@ -138,8 +138,8 @@ Responda em linguagem simples e direta, citando a fonte entre parênteses quando
         bloco_tipo = ""
         if tipo:
             bloco_tipo = (
-                f"\nVariedade escolhida pelo produtor: {tipo}."
-                f"\nCaracterísticas dessa variedade: {descricao_tipo or '(não informadas)'}\n"
+                f"\nGrupo escolhido pelo produtor: {tipo}."
+                f"\nCaracterísticas desse grupo: {descricao_tipo or '(não informadas)'}\n"
             )
 
         prompt = f"""Você é um agente de extensão rural especializado em produção de hortaliças.
@@ -162,9 +162,9 @@ Outras regras:
 - Não invente informações; use o conteúdo validado e os trechos acima. Se não houver base
   para responder, diga isso e sugira procurar um extensionista local.
 - Cite a fonte entre parênteses quando usar um trecho dos livros.
-- Sempre que a recomendação mudar conforme a variedade, responda para a variedade escolhida
+- Sempre que a recomendação mudar conforme o grupo, responda para o grupo escolhido
   ({cultura}). Se as fontes acima só trouxerem orientação geral para {hortalica}, deixe claro
-  que a orientação é geral e não específica dessa variedade."""
+  que a orientação é geral e não específica desse grupo."""
 
         try:
             resp = tentar_gerar(MODELO_CHAT, prompt)

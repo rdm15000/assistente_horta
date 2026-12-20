@@ -1,0 +1,35 @@
+{
+  "alface": {
+    "fonte": "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/783588/1/cot75.pdf",
+    "grupos": {
+      "Alface Americana": [
+        "Grandes Lagos",
+        "Lucy Brown",
+        "Raider",
+        "Tainá"
+      ],
+      "Alface Lisa": [
+        "Babá de Verão",
+        "Regina",
+        "Elisa",
+        "Lívia"
+      ],
+      "Alface Crespa": [
+        "Grand Rapids",
+        "Vanessa",
+        "Verônica",
+        "Elba"
+      ],
+      "Alface Romana": [
+        "Branca de Paris",
+        "Ideal Cos",
+        "Romana Balão"
+      ],
+      "Alface Mimosa": [
+        "Salad Bowl",
+        "Mimosa Vermelha",
+        "Salad Bowl Roxa"
+      ]
+    }
+  }
+}

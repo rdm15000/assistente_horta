@@ -179,6 +179,7 @@ h3 {
 }
 .faixa-nome { font-size: 16px; font-weight: 600; }
 .faixa-desc { font-size: 13px; line-height: 1.5; color: var(--gray-dark); }
+.faixa-cultivares { margin-top: 4px; font-size: 12px; line-height: 1.45; color: var(--gray-dark); }
 
 /* ---------- Roadmap ---------- */
 
@@ -516,4 +517,10 @@ h3 {
   .linha-ponto::before { display: none; }
   .linha-ponto::after { left: 14px; }
   .linha-ponto.dir .no-ponto { text-align: left; border-right: none; border-left: 4px solid var(--fonte-base); }
+}
+.card-tipo .card-cultivares {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--gray-dark);
 }

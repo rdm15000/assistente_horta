@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ hortalica.nome }} — escolha a variedade · HortaGuIA</title>
+<title>{{ hortalica.nome }} — escolha o grupo · HortaGuIA</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <a href="{{ url_for('inicio') }}" class="logo logo-pequeno">HortaGu<span class="logo-ia">IA</span></a>
     <a href="{{ url_for('inicio') }}" class="link-voltar">← Todas as hortaliças</a>
     <h1>QUAL {{ hortalica.nome|upper }} VOCÊ VAI PLANTAR?</h1>
-    <p class="subtitle">Escolha a variedade para abrir o roadmap de cultivo.</p>
+    <p class="subtitle">Escolha o grupo para abrir o guia de cultivo.</p>
   </header>
 
   <section class="grade-tipos">
@@ -20,8 +20,9 @@
       <div class="card-tipo">
         <span class="card-nome">{{ tipo.titulo }}</span>
         <span class="card-desc">{{ tipo.conteudo }}</span>
+        {% if tipo.cultivares %}<span class="card-cultivares">Cultivares: {{ tipo.cultivares }}</span>{% endif %}
         {% with fontes = tipo.fontes %}{% include "_fontes.html" %}{% endwith %}
-        <a class="card-acao" href="{{ url_for('roadmap', slug=slug, tipo_slug=tipo.slug) }}">Abrir roadmap →</a>
+        <a class="card-acao" href="{{ url_for('roadmap', slug=slug, tipo_slug=tipo.slug) }}">Abrir guia →</a>
       </div>
     {% endfor %}
   </section>

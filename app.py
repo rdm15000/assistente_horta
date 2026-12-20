@@ -129,7 +129,7 @@ def slugificar(texto):
 
 
 def separar_tipos(etapas):
-    # a primeira etapa da planilha lista as variedades
+    # a primeira etapa da planilha lista os grupos (americana, lisa...)
     if not etapas:
         return [], []
     return etapas[0]["itens"], etapas[1:]
@@ -176,9 +176,28 @@ def com_fontes(item, conteudo=None):
 
 
 def conteudo_do_ponto(item, tipo_titulo):
-    # conteúdo por variedade (campo opcional "por_tipo")
+    # conteúdo por grupo (campo opcional "por_tipo")
     especifico = (item.get("por_tipo") or {}).get(tipo_titulo)
     return especifico or item.get("conteudo", "")
+
+
+def com_cultivares(tipo, slug):
+    # Exemplos de cultivares de cada grupo, só para exibir na tela de escolha.
+    # Ficam em cultivares.json, fora da planilha validada, e não mudam o
+    # conteúdo dos pontos do guia.
+    caminho = os.path.join(DIR_BASE, "cultivares.json")
+    if not os.path.exists(caminho):
+        return tipo
+    with open(caminho, encoding="utf-8") as f:
+        dados = json.load(f).get(slug, {})
+    lista = dados.get("grupos", {}).get(tipo["titulo"])
+    if lista:
+        tipo["cultivares"] = lista[0] if len(lista) == 1 else ", ".join(lista[:-1]) + " e " + lista[-1]
+        fonte = dados.get("fonte")
+        if fonte and all(f["url"] != fonte for f in tipo["fontes"]):
+            dominio = re.sub(r"^www\.", "", urlparse(fonte).netloc)
+            tipo["fontes"] = tipo["fontes"] + [{"url": fonte, "rotulo": dominio}]
+    return tipo
 
 
 @app.route("/")
@@ -196,7 +215,7 @@ def escolher_tipo(slug):
         return render_template("em_breve.html", hortalica=info), 200
 
     tipos, _ = separar_tipos(etapas)
-    tipos = [com_fontes(t) for t in tipos]
+    tipos = [com_cultivares(com_fontes(t), slug) for t in tipos]
     return render_template("tipos.html", slug=slug, hortalica=info, tipos=tipos)
 
 
@@ -225,7 +244,7 @@ def roadmap(slug, tipo_slug):
         "roadmap.html",
         slug=slug,
         hortalica=info,
-        tipo=com_fontes(tipo),
+        tipo=com_cultivares(com_fontes(tipo), slug),
         etapas=etapas_view,
     )
 

@@ -171,6 +171,17 @@ def aplicar_revisao_nov_2026(etapas, notas):
     return etapas
 
 
+def aplicar_revisao_dez_2026(etapas, notas):
+    # Correção da banca (dez/2026): no preparo do solo, o ponto trata de deixar
+    # o solo úmido antes do plantio, então o nome passa a ser "Umidade do solo".
+    # A "Irrigação" dos cuidados no cultivo continua com o mesmo nome.
+    preparo = achar_etapa(etapas, "PREPARO DO SOLO")
+    ponto = achar_ponto(preparo, "Irrigação")
+    ponto["titulo"] = "Umidade do solo"
+    notas[id(ponto)] = 'Revisão dez/2026: renomeado (antes "Irrigação")'
+    return etapas
+
+
 def resumir_mudancas(etapas, notas):
     # Registro do que a curadoria fez em cada ponto. Antes isso ia pra uma
     # planilha de comparação; agora sai aqui, que é onde dá pra conferir sem
@@ -236,6 +247,7 @@ def main():
     etapas_vazias = [e["titulo"] for e in etapas if not e["itens"]]
     etapas = [e for e in etapas if e["itens"]]
     etapas = aplicar_revisao_nov_2026(etapas, notas)
+    etapas = aplicar_revisao_dez_2026(etapas, notas)
 
     with open(ARQUIVO_SAIDA, "w", encoding="utf-8") as f:
         json.dump(etapas, f, ensure_ascii=False, indent=2)
